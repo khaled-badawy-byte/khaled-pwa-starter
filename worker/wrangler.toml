@@ -1,0 +1,5 @@
+name = "khaled-pwa-api"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+# خطة Workers المجانية فقط. ممنوع تفعيل R2 أو أي خدمة تطلب بطاقة دفع.
+# الأسرار تُضبط بأمر: wrangler secret put TURNSTILE_SECRET_KEY / DATABASE_URL

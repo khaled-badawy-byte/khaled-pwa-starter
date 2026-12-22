@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store

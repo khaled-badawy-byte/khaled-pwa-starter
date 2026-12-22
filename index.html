@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قالب تطبيق خالد — حجز سريع</title>
+<meta name="description" content="قالب PWA عربي: حجز عبر واتساب، يعمل بدون إنترنت، جاهز للنشر المجاني.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>احجز موعدك في دقيقة</h1>
+  <p>املى البيانات وهنبعت طلبك على واتساب على طول، من غير تسجيل ومن غير انتظار.</p>
+  <button id="installBtn" class="btn btn-ghost" hidden>📲 ثبّت التطبيق على موبايلك</button>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="bookingTitle">
+    <h2 id="bookingTitle">طلب حجز</h2>
+    <form id="bookingForm" novalidate>
+      <label for="name">الاسم</label>
+      <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="اسمك الكريم">
+
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
+             pattern="^\+?[0-9\s-]{10,15}$" placeholder="01xxxxxxxxx">
+
+      <label for="service">الخدمة</label>
+      <select id="service" name="service" required>
+        <option value="">اختر الخدمة…</option>
+        <option>كشف أول مرة</option>
+        <option>متابعة</option>
+        <option>استشارة</option>
+      </select>
+
+      <label for="date">اليوم المفضل</label>
+      <input id="date" name="date" type="date" required>
+
+      <!-- Honeypot ضد البوتات: حقل مخفي، الإنسان مش هيملاه -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">اترك هذا الحقل فارغًا</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- Turnstile: فعّله من config.js بعد إنشاء الودجت ووضع المفتاح العام.
+      <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      -->
+
+      <p id="formError" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary">إرسال الطلب على واتساب</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>ليه القالب ده؟</h2>
+    <ul class="features">
+      <li>✅ بيشتغل بدون إنترنت بعد أول زيارة</li>
+      <li>✅ قابل للتثبيت على الموبايل زي أي تطبيق</li>
+      <li>✅ حجز مباشر على واتساب من غير سيرفر</li>
+      <li>✅ نشر مجاني على Cloudflare Pages</li>
+    </ul>
+  </section>
+</main>
+
+<footer><p id="netStatus">الحالة: متصل</p></footer>
+
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
