@@ -3,73 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>قالب تطبيق خالد — حجز سريع</title>
-<meta name="description" content="قالب PWA عربي: حجز عبر واتساب، يعمل بدون إنترنت، جاهز للنشر المجاني.">
-<meta name="theme-color" content="#0b1220">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
-<link rel="stylesheet" href="/style.css">
+<title>عيادة النور لطب الأسنان — احجز موعدك</title>
+<meta name="description" content="صفحة حجز تجريبية لعيادة أسنان: اختر الخدمة واليوم وابعت طلبك على واتساب في دقيقة.">
+<meta name="theme-color" content="#0e7490">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <h1>احجز موعدك في دقيقة</h1>
-  <p>املى البيانات وهنبعت طلبك على واتساب على طول، من غير تسجيل ومن غير انتظار.</p>
-  <button id="installBtn" class="btn btn-ghost" hidden>📲 ثبّت التطبيق على موبايلك</button>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">🦷</span>
+    <span class="brand-name">عيادة النور</span>
+  </div>
+  <span class="demo-badge">نسخة تجريبية</span>
 </header>
 
-<main>
-  <section class="card" aria-labelledby="bookingTitle">
-    <h2 id="bookingTitle">طلب حجز</h2>
+<section class="hero">
+  <h1>ابتسامتك تستاهل<br>أحسن رعاية</h1>
+  <p>احجز موعدك في عيادة النور لطب الأسنان من موبايلك في دقيقة واحدة، وابعت طلبك على واتساب على طول من غير تسجيل ومن غير انتظار.</p>
+  <div class="hero-actions">
+    <a class="btn btn-light" href="#booking">احجز موعدك دلوقتي</a>
+    <button id="installBtn" class="btn btn-outline-light" hidden>ثبّت التطبيق على موبايلك</button>
+  </div>
+  <ul class="hero-points">
+    <li>✓ حجز فوري على واتساب</li>
+    <li>✓ بيشتغل بدون إنترنت</li>
+    <li>✓ قابل للتثبيت كتطبيق</li>
+  </ul>
+</section>
+
+<main class="wrap">
+
+  <section aria-labelledby="servicesTitle">
+    <h2 id="servicesTitle" class="section-title">خدماتنا</h2>
+    <p class="section-sub">الأسعار استرشادية وقابلة للتغيير حسب الحالة بعد الكشف.</p>
+    <div class="services">
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true">🔍</span>
+        <h3>كشف وتشخيص</h3>
+        <p>فحص شامل للأسنان واللثة وخطة علاج واضحة.</p>
+        <p class="price">ابتداءً من ٣٠٠ ج</p>
+      </article>
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true">✨</span>
+        <h3>تنظيف وتلميع</h3>
+        <p>إزالة الجير والتصبغات ولمعة صحية لابتسامتك.</p>
+        <p class="price">ابتداءً من ٥٠٠ ج</p>
+      </article>
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true">🛡️</span>
+        <h3>حشو تجميلي</h3>
+        <p>حشوات بلون الأسنان الطبيعي من غير ما تبان.</p>
+        <p class="price">ابتداءً من ٨٠٠ ج</p>
+      </article>
+      <article class="service-card">
+        <span class="service-icon" aria-hidden="true">😁</span>
+        <h3>تبييض الأسنان</h3>
+        <p>تبييض آمن في جلسة واحدة بنتيجة ملحوظة.</p>
+        <p class="price">ابتداءً من ٢٥٠٠ ج</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="info-card" aria-labelledby="hoursTitle">
+    <h2 id="hoursTitle">مواعيد العمل</h2>
+    <ul class="hours">
+      <li><span>السبت – الخميس</span><strong>١٠ صباحًا – ١٠ مساءً</strong></li>
+      <li><span>الجمعة</span><strong>إجازة</strong></li>
+    </ul>
+    <p class="info-note">📍 العنوان التجريبي: شارع الجمهورية، وسط البلد — ده مثال للعرض بس.</p>
+  </section>
+
+  <section class="info-card" aria-labelledby="whyTitle">
+    <h2 id="whyTitle">ليه عيادة النور؟</h2>
+    <ul class="why">
+      <li>أطباء متخصصين وخبرة في كل فروع طب الأسنان.</li>
+      <li>تعقيم كامل وأدوات حديثة لسلامتك.</li>
+      <li>أسعار واضحة قبل ما تبدأ أي علاج.</li>
+      <li>متابعة على واتساب بعد كل زيارة.</li>
+    </ul>
+  </section>
+
+  <section class="booking-card" id="booking" aria-labelledby="bookingTitle">
+    <h2 id="bookingTitle">احجز موعدك</h2>
+    <p class="booking-sub">املى البيانات وهنفتح واتساب برسالة جاهزة، دوس إرسال وبس.</p>
     <form id="bookingForm" novalidate>
-      <label for="name">الاسم</label>
-      <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="اسمك الكريم">
+      <div class="field">
+        <label for="name">الاسم بالكامل</label>
+        <input id="name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="مثال: أحمد محمد">
+        <p class="field-error" id="err-name" hidden></p>
+      </div>
 
-      <label for="phone">رقم الموبايل</label>
-      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required
-             pattern="^\+?[0-9\s-]{10,15}$" placeholder="01xxxxxxxxx">
+      <div class="field">
+        <label for="phone">رقم الموبايل</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required
+               pattern="^\+?[0-9\s-]{10,15}$" placeholder="01xxxxxxxxx">
+        <p class="field-error" id="err-phone" hidden></p>
+      </div>
 
-      <label for="service">الخدمة</label>
-      <select id="service" name="service" required>
-        <option value="">اختر الخدمة…</option>
-        <option>كشف أول مرة</option>
-        <option>متابعة</option>
-        <option>استشارة</option>
-      </select>
+      <div class="field">
+        <label for="service">الخدمة المطلوبة</label>
+        <select id="service" name="service" required>
+          <option value="">اختر الخدمة…</option>
+          <option>كشف وتشخيص</option>
+          <option>تنظيف وتلميع</option>
+          <option>حشو تجميلي</option>
+          <option>تبييض الأسنان</option>
+          <option>ألم أو حالة طارئة</option>
+          <option>استشارة</option>
+        </select>
+        <p class="field-error" id="err-service" hidden></p>
+      </div>
 
-      <label for="date">اليوم المفضل</label>
-      <input id="date" name="date" type="date" required>
+      <div class="field">
+        <label for="date">اليوم المفضل</label>
+        <input id="date" name="date" type="date" required>
+        <p class="field-error" id="err-date" hidden></p>
+      </div>
 
-      <!-- Honeypot ضد البوتات: حقل مخفي، الإنسان مش هيملاه -->
+      <!-- Honeypot ضد البوتات: مخفي تمامًا عن الإنسان -->
       <div class="hp" aria-hidden="true">
         <label for="website">اترك هذا الحقل فارغًا</label>
         <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
 
-      <!-- Turnstile: فعّله من config.js بعد إنشاء الودجت ووضع المفتاح العام.
-      <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
-      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-      -->
-
-      <p id="formError" class="error" role="alert" hidden></p>
-      <button type="submit" class="btn btn-primary">إرسال الطلب على واتساب</button>
+      <p id="formError" class="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-submit">إرسال طلب الحجز على واتساب</button>
+      <p class="form-note">دي نسخة تجريبية للعرض، والأسعار والمواعيد أمثلة استرشادية.</p>
     </form>
   </section>
 
-  <section class="card">
-    <h2>ليه القالب ده؟</h2>
-    <ul class="features">
-      <li>✅ بيشتغل بدون إنترنت بعد أول زيارة</li>
-      <li>✅ قابل للتثبيت على الموبايل زي أي تطبيق</li>
-      <li>✅ حجز مباشر على واتساب من غير سيرفر</li>
-      <li>✅ نشر مجاني على Cloudflare Pages</li>
-    </ul>
-  </section>
 </main>
 
-<footer><p id="netStatus">الحالة: متصل</p></footer>
+<footer class="footer">
+  <p class="footer-brand">🦷 عيادة النور لطب الأسنان</p>
+  <p>صفحة تجريبية لعرض إمكانيات الحجز أونلاين — مش موقع عيادة حقيقية.</p>
+  <p id="netStatus" class="net-status">الحالة: متصل</p>
+</footer>
 
-<script src="/config.js"></script>
-<script src="/app.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
