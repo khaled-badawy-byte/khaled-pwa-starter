@@ -1,6 +1,6 @@
 // Service Worker: تخزين هيكل التطبيق للعمل بدون إنترنت
 // مسارات نسبية عشان يشتغل على GitHub Pages (مسار فرعي) وCloudflare Pages (جذر) معًا
-const CACHE = "khaled-pwa-v2";
+const CACHE = "khaled-pwa-v3";
 const SHELL = [
   "./",
   "./index.html",

@@ -34,6 +34,24 @@ if (!html.includes("manifest.webmanifest")) fail("index.html لازم يربط m
 if (!html.includes("viewport")) fail("index.html لازم viewport للموبايل");
 ok("فحص index.html");
 
+// أقسام الموقع المتكامل
+for (const id of ["home", "services", "why", "doctors", "testimonials", "faq", "booking", "contact"]) {
+  if (html.includes('id="' + id + '"')) ok("قسم موجود: " + id);
+  else fail("قسم ناقص: " + id);
+}
+if (!html.includes("نسخة تجريبية")) fail("لازم شارة نسخة تجريبية");
+if (!html.includes("honeypot")) fail("لازم honeypot مخفي ضد البوتات");
+if (/(src|href)="https?:\/\//.test(html)) fail("ممنوع موارد خارجية (الموقع لازم يشتغل أوفلاين)");
+else ok("بدون موارد خارجية");
+
+const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
+for (const marker of ["IntersectionObserver", "wa.me", "serviceWorker"]) {
+  if (js.includes(marker)) ok("app.js فيه: " + marker);
+  else fail("app.js ناقص: " + marker);
+}
+const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+if (!sw.includes("khaled-pwa-v3")) fail("sw.js لازم كاش v3");
+
 const cfg = fs.readFileSync(path.join(root, "config.js"), "utf8");
 if (/service_role|DATABASE_URL\s*[:=]\s*["']postgres/.test(cfg)) fail("سر خطير في config.js!");
 else ok("config.js بدون أسرار خادم");
